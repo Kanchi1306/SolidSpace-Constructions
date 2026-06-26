@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 25% 96%;
+    --foreground: 210 33% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 33% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 33% 16%;
+    --primary: 210 33% 16%;
+    --primary-foreground: 40 25% 96%;
+    --secondary: 40 25% 96%;
+    --secondary-foreground: 210 33% 16%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 210 20% 40%;
+    --accent: 35 50% 65%;
+    --accent-foreground: 210 33% 16%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 35 50% 65%;
+    --radius: 0.5rem;
+    --navy: 210 33% 16%;
+    --warm-white: 40 25% 96%;
+    --gold: 35 50% 65%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 33% 16%;
+    --foreground: 40 25% 96%;
+    --card: 210 30% 20%;
+    --card-foreground: 40 25% 96%;
+    --popover: 210 30% 20%;
+    --popover-foreground: 40 25% 96%;
+    --primary: 35 50% 65%;
+    --primary-foreground: 210 33% 16%;
+    --secondary: 210 25% 25%;
+    --secondary-foreground: 40 25% 96%;
+    --muted: 210 25% 25%;
+    --muted-foreground: 40 15% 70%;
+    --accent: 35 50% 65%;
+    --accent-foreground: 210 33% 16%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 25% 30%;
+    --input: 210 25% 30%;
+    --ring: 35 50% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .construction-card {
+    @apply bg-card rounded-2xl p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .gold-accent-top {
+    @apply border-t-4 border-[hsl(var(--gold))];
+  }
+
+  .btn-gold {
+    @apply bg-[hsl(var(--gold))] text-[hsl(var(--navy))] font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-navy-outline {
+    @apply border-2 border-[hsl(var(--navy))] text-[hsl(var(--navy))] font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:bg-[hsl(var(--navy))] hover:text-white active:scale-[0.98];
+  }
+
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .before-after-container {
+    @apply relative overflow-hidden rounded-2xl shadow-lg;
+  }
+
+  .before-after-container::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+
+  .bg-warm-white {
+    background-color: hsl(var(--warm-white));
+  }
+
+  .text-warm-white {
+    color: hsl(var(--warm-white));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+}
